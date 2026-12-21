@@ -1,0 +1,6 @@
+2.1  21dec2026
+* first public release: rxprobe 2.1 (probe) and rx_report 1.5 (page)
+* light and full modes, CPU budget with automatic step-down, refuses to attach
+    to a driver it does not recognise
+* logs PC load (CPU, memory, temperature, WeeWX use) with every archive record
+* tested on WeeWX 5.5.2 with weewx-rtldavis 0.22.2 and 0.23.0 (US band)
