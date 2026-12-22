@@ -1,3 +1,8 @@
+rx_report 1.6  22dec2026
+* the Temperature tile shows the newest reading the probe logged. It used to be
+    read while the page was being built, which caught the heat of building it
+    and came out above "highest in period"
+
 2.1  21dec2026
 * first public release: rxprobe 2.1 (probe) and rx_report 1.5 (page)
 * light and full modes, CPU budget with automatic step-down, refuses to attach

@@ -25,7 +25,7 @@ import sys
 import time
 import zlib
 
-VERSION = "1.5"
+VERSION = "1.6"
 DEFAULT_FILE = "/var/lib/weewx/rxprobe.jsonl"
 WINDOWS = (1, 6, 24, 72, 168, 720)
 WEAK = 18.0          # a frequency averaging below this is weak
@@ -879,6 +879,13 @@ def page(data, s, base, t0, t1, hours, links, title, freqs, path):
                 if k not in pc and v is not None:
                     pc[k] = v
     at = time.strftime("%H:%M", time.localtime(logged["t"])) if logged else ""
+    # Building this page heats the processor for a moment, so a temperature read right now is
+    # that peak and not how warm the PC runs. Show the newest one the probe logged instead.
+    temp_at = None
+    for r in reversed(data["sys"]):
+        if isinstance(r.get("pc"), dict) and r["pc"].get("temp") is not None:
+            pc["temp"], temp_at = r["pc"]["temp"], r["t"]
+            break
     if pc:
         t2 = []
         if "cpu" in pc:
@@ -922,6 +929,8 @@ def page(data, s, base, t0, t1, hours, links, title, freqs, path):
             v = pc["temp"]
             lvl = "good" if v < 70 else "warn" if v < 85 else "bad"
             note = "" if hist["temp_max"] is None else "highest in period %.0f &deg;C" % hist["temp_max"]
+            if temp_at and not logged:
+                note = "at %s, %s" % (time.strftime("%H:%M", time.localtime(temp_at)), note)
             t2.append(tile("Temperature", "%.0f <small>&deg;C</small>" % v, lvl, note,
                            {"good": "Cool", "warn": "Warm", "bad": "Hot"}[lvl]))
         if "uptime" in pc:
