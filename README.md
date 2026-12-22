@@ -25,6 +25,18 @@ in cold or wet weather. The answer was the antenna position: a handful of freque
 received by reflection only, 10 to 20 dB down, and drifted in and out of failure. Moving the
 antenna a few feet fixed it. None of that was visible in `rxCheckPercent`.
 
+## What the page looks like
+
+A real day from the author's station (Vantage Pro2, US band, Intel NUC, probe in full mode).
+Three packets were missed in 24 hours; the probe shows all three were collisions with
+another device, not weak signal.
+
+![Status tiles and the signal on every frequency](docs/overview.png)
+
+![Signal over time, and the time/frequency map](docs/over-time.png)
+
+![The computer's load and receiver backlog, and the missed packets with their cause](docs/pc-and-misses.png)
+
 ## Requirements
 
 - WeeWX 5 with the Python rtldavis driver (0.22 or later). Not the older Go-based receiver.
